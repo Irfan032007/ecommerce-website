@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dabkart - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Dabkart</h1>
+
+        <input type="text" id="search" placeholder="Search products...">
+
+        <button onclick="showCart()">
+            Cart 🛒 <span id="cart-count">0</span>
+        </button>
+    </header>
+
+    <section class="hero">
+        <h2>Welcome to Dabkart!</h2>
+        <p>Find your favourite products at the best prices.</p>
+        <button onclick="showProducts()">Shop Now</button>
+    </section>
+
+    <h2 class="heading">Our Products</h2>
+
+    <div class="categories">
+        <button onclick="filterProducts('All')">All</button>
+        <button onclick="filterProducts('Electronics')">Electronics</button>
+        <button onclick="filterProducts('Fashion')">Fashion</button>
+        <button onclick="filterProducts('Accessories')">Accessories</button>
+    </div>
+
+    <section id="products" class="products"></section>
+
+    <section id="cart-section">
+        <h2>Shopping Cart</h2>
+        <div id="cart-items"></div>
+        <h3 id="total">Total: ₹0</h3>
+        <button onclick="checkout()">Place Order</button>
+    </section>
+
+    <section id="checkout-section" style="display: none;">
+
+        <h2>Customer Details</h2>
+
+        <form id="checkout-form">
+
+            <label>Full Name:</label>
+            <input type="text" id="customer-name"
+            placeholder="Enter your full name" required><br>
+
+            <label>Mobile Number:</label>
+            <input type="tel" id="customer-phone"
+            placeholder="Enter mobile number"
+            pattern="[0-9]{10}" required><br>
+
+            <label>Email Address:</label>
+            <input type="email" id="customer-email"
+            placeholder="Enter your email" required><br>
+
+            <label>Delivery Address:</label>
+            <textarea id="customer-address"
+            placeholder="Enter your full address"
+            required></textarea><br>
+
+            <label>City:</label>
+            <input type="text" id="customer-city"
+            placeholder="Enter your city" required><br>
+
+            <label>PIN Code:</label>
+            <input type="text" id="customer-pincode"
+            placeholder="Enter PIN code"
+            pattern="[0-9]{6}" required><br>
+
+            <label>Payment Method:</label>
+            <select id="payment-method" required>
+                <option value="">Select Payment Method</option>
+                <option value="COD">Cash on Delivery</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Credit / Debit Card</option>
+            </select>
+
+            <button type="submit">Confirm Order</button>
+
+        </form>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Dabkart | Online Shopping Website</p>
+        <p>Created as a CSA Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
